@@ -5,6 +5,8 @@
   --amarelo-hover: #e5b820;
   --cinza-escuro: #262326;
   --cinza-claro: #A8ABAD;
+  --cinza-tag: #4A4D51;
+  --cinza-subtitle: #3E4145;
   --branco: #FFFFFF;
   --bg-light: #F5F5F5;
   --bg-dark: #1A1A1A;
@@ -121,7 +123,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--cinza-claro);
+  color: #4A4D51;
   margin-bottom: 12px;
 }
 
@@ -139,7 +141,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .section__subtitle {
   font-size: 1.1rem;
-  color: var(--cinza-claro);
+  color: var(--cinza-subtitle);
   margin-top: 12px;
 }
 
@@ -150,7 +152,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   max-width: 800px;
   margin: 0 auto 40px;
   font-size: 1.05rem;
-  color: #555;
+  color: #4D4D4D;
 }
 
 /* ==================== BOTÕES ==================== */
@@ -186,6 +188,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 2px solid var(--amarelo);
 }
 
+.pricing-card .btn--outline {
+  color: var(--cinza-escuro);
+}
+
 .btn--outline:hover {
   background: var(--amarelo);
   color: var(--cinza-escuro);
@@ -208,7 +214,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: transparent;
+  background: var(--cinza-escuro);
   transition: background var(--transition), box-shadow var(--transition);
   padding: 15px 0;
 }
@@ -267,7 +273,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .nav__link:hover::after { width: 100%; }
 
 .nav__link--active,
-.nav__link--active:hover { color: var(--amarelo); }
+.nav__link--active:hover {
+  color: var(--amarelo);
+  background: var(--cinza-escuro);
+}
 .nav__link--active::after { width: 100%; }
 
 .header__cta {
@@ -394,7 +403,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .hero__badge {
   display: inline-block;
-  background: rgba(254, 203, 41, 0.15);
+  background: var(--cinza-escuro);
   border: 1px solid var(--amarelo);
   color: var(--amarelo);
   font-family: var(--font-heading);
@@ -610,7 +619,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .info-card__text {
-  color: #666;
+  color: #4D4D4D;
   font-size: 0.95rem;
 }
 
@@ -670,7 +679,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .publico-card__text {
-  color: #555;
+  color: #4D4D4D;
   line-height: 1.7;
 }
 
@@ -710,7 +719,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .diferencial-card__text {
-  color: var(--cinza-claro);
+  color: #C9CCCF;
+  background: var(--bg-card-dark);
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -825,7 +835,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .docente-card__bio {
-  color: #555;
+  color: #4D4D4D;
   font-size: 0.95rem;
   line-height: 1.7;
   text-align: left;
@@ -905,7 +915,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .disciplina__body p {
-  color: #555;
+  color: #4D4D4D;
   line-height: 1.7;
   font-size: 0.95rem;
 }
@@ -971,7 +981,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 1.2rem;
   font-weight: 600;
   vertical-align: top;
-  color: var(--cinza-claro);
+  color: var(--cinza-tag);
 }
 
 .pricing-card__amount {
@@ -984,7 +994,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pricing-card__period {
   display: block;
   font-size: 0.9rem;
-  color: var(--cinza-claro);
+  color: var(--cinza-tag);
   margin-top: 4px;
 }
 
@@ -995,7 +1005,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .pricing-card__list li {
   padding: 8px 0;
-  color: #555;
+  color: #4D4D4D;
   font-size: 0.95rem;
   display: flex;
   align-items: center;
@@ -1066,7 +1076,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-family: var(--font-heading);
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--amarelo);
+  color: #665000;
   margin-bottom: 4px;
 }
 
@@ -1123,7 +1133,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .form__input::placeholder {
-  color: #666;
+  color: #4D4D4D;
 }
 
 .form__select {
@@ -1247,7 +1257,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-top: 4px;
 }
 
-.contato-info__item h4 {
+.contato-info__item h3 {
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
@@ -1255,7 +1265,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .contato-info__item p {
-  color: #666;
+  color: #4D4D4D;
   font-size: 0.95rem;
 }
 
@@ -1302,7 +1312,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .contato-cta p {
-  color: #555;
+  color: #4D4D4D;
   margin-bottom: 8px;
 }
 
@@ -1370,7 +1380,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-bottom: 6px;
 }
 
-.footer__links h4 {
+.footer__links h3 {
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
@@ -1450,7 +1460,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .galeria-card__caption p {
-  color: #5a5f64;
+  color: #4D4D4D;
   max-width: 340px;
   margin: 0 auto;
   line-height: 1.6;
@@ -1514,6 +1524,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .section--dark .section__tag--yellow {
+  color: var(--amarelo);
+  background: #0a0a0a;
   text-shadow: 0 2px 10px rgba(254, 203, 41, 0.6);
 }
 
