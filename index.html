@@ -216,7 +216,7 @@
         <h2 class="section__title">Professores que constroem o futuro da IA</h2>
         <p class="section__subtitle">13 docentes da UTFPR, todos com titulação de Mestre ou Doutor</p>
       </div>
-      <div class="docentes-grid">
+      <div class="docentes-grid" tabindex="0" role="region" aria-label="Lista de professores. Use as setas do teclado para navegar.">
         <div class="docentes-track">
         <div class="docente-card">
           <div class="docente-card__photo">
@@ -689,35 +689,35 @@
           <div class="contato-info__item">
             <i class="fa-solid fa-building"></i>
             <div>
-              <h4>UTFPR - Câmpus Londrina</h4>
+              <h3>UTFPR - Câmpus Londrina</h3>
               <p>Universidade Tecnológica Federal do Paraná<br>Departamento de Engenharia Elétrica e Computação (DAEEC-LD)</p>
             </div>
           </div>
           <div class="contato-info__item">
             <i class="fa-solid fa-location-dot"></i>
             <div>
-              <h4>Endereço</h4>
+              <h3>Endereço</h3>
               <p>Av. dos Pioneiros, 3131<br>Cidade Universitária - Londrina/PR - 86036-008</p>
             </div>
           </div>
           <div class="contato-info__item">
             <i class="fa-solid fa-envelope"></i>
             <div>
-              <h4>E-mail</h4>
+              <h3>E-mail</h3>
               <p><a href="mailto:pos-iag-ld@utfpr.edu.br">pos-iag-ld@utfpr.edu.br</a></p>
             </div>
           </div>
           <div class="contato-info__item">
             <i class="fa-solid fa-phone"></i>
             <div>
-              <h4>Telefone</h4>
+              <h3>Telefone</h3>
               <p><a href="tel:+554333156100">(43) 3315-6100</a></p>
             </div>
           </div>
           <div class="contato-info__item">
             <i class="fa-solid fa-share-nodes"></i>
             <div>
-              <h4>Redes Sociais</h4>
+              <h3>Redes Sociais</h3>
               <div class="contato-social">
                 <a href="https://www.instagram.com/utfpr_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                 <a href="https://www.facebook.com/UTFPR/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
@@ -750,7 +750,7 @@
           </div>
         </div>
         <div class="footer__links">
-          <h4>Navegação</h4>
+          <h3>Navegação</h3>
           <ul>
             <li><a href="#sobre">Sobre</a></li>
             <li><a href="#diferenciais">Diferenciais</a></li>
@@ -761,7 +761,7 @@
           </ul>
         </div>
         <div class="footer__links">
-          <h4>Links Úteis</h4>
+          <h3>Links Úteis</h3>
           <ul>
             <li><a href="https://www.utfpr.edu.br/campus/londrina" target="_blank" rel="noopener">UTFPR Londrina</a></li>
             <li><a href="https://www.utfpr.edu.br" target="_blank" rel="noopener">Portal UTFPR</a></li>
@@ -955,6 +955,16 @@
     docentesGrid.addEventListener('mouseleave', () => { docentesPaused = false; });
     docentesGrid.addEventListener('touchstart', () => { docentesPaused = true; }, { passive: true });
     docentesGrid.addEventListener('touchend', () => { docentesPaused = false; }, { passive: true });
+
+    docentesGrid.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        pauseDocentesAutoScroll(6000);
+        docentesGrid.scrollBy({ left: dir * cardStep, behavior: 'smooth' });
+        docentesGrid.classList.add('is-manual');
+      }
+    });
 
     document.querySelectorAll('[data-docentes-prev], [data-docentes-next]').forEach(btn => {
       btn.addEventListener('click', () => {
