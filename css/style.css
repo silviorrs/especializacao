@@ -11,6 +11,7 @@
   --bg-light: #F5F5F5;
   --bg-dark: #1A1A1A;
   --bg-card-dark: #2C2C2C;
+  --header-bg: #0e0e0e;
 
   /* Tipografia */
   --font-heading: 'Poppins', sans-serif;
@@ -214,13 +215,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: var(--cinza-escuro);
+  background: transparent;
   transition: background var(--transition), box-shadow var(--transition);
   padding: 15px 0;
 }
 
 .header--scrolled {
-  background: var(--cinza-escuro);
+  background: var(--header-bg);
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
 }
 
@@ -246,14 +247,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .nav__list {
   display: flex;
-  gap: 25px;
+  gap: 12px;
 }
 
 .nav__link {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--branco);
-  transition: color var(--transition);
+  background: var(--header-bg);
+  padding: 6px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: color var(--transition), background var(--transition);
   position: relative;
 }
 
@@ -275,13 +280,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .nav__link--active,
 .nav__link--active:hover {
   color: var(--amarelo);
-  background: var(--cinza-escuro);
+  background: var(--header-bg);
 }
 .nav__link--active::after { width: 100%; }
 
 .header__cta {
-  padding: 10px 24px;
-  font-size: 0.9rem;
+  padding: 10px 20px;
+  font-size: 0.88rem;
+  white-space: nowrap;
 }
 
 .nav__toggle {
@@ -1539,9 +1545,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .footer__top { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 768px) {
-  .section { padding: var(--section-padding-mobile); }
-
+@media (max-width: 1160px) {
   .nav {
     position: fixed;
     top: 0;
@@ -1561,9 +1565,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     gap: 20px;
   }
 
+  .nav__link {
+    background: transparent;
+    padding: 0;
+  }
+
   .nav__toggle { display: block; }
   .nav__close { display: block; position: absolute; top: 20px; right: 20px; }
   .header__cta { display: none; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: var(--section-padding-mobile); }
 
   .hero__title { font-size: 1.6rem; }
   .hero__subtitle { font-size: 1rem; }
