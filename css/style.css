@@ -992,13 +992,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .pricing-card__amount {
   font-family: var(--font-heading);
-  font-size: 3rem;
+  font-size: 2.6rem;
   font-weight: 800;
   color: var(--texto-escuro);
 }
 
 .pricing-card__amount--cents {
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   font-weight: 700;
   vertical-align: top;
   margin-left: 2px;
