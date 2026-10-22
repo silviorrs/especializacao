@@ -994,7 +994,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-family: var(--font-heading);
   font-size: 3rem;
   font-weight: 800;
-  color: var(--cinza-escuro);
+  color: var(--texto-escuro);
+}
+
+.pricing-card__amount--cents {
+  font-size: 1.6rem;
+  font-weight: 700;
+  vertical-align: top;
+  margin-left: 2px;
+  color: var(--texto-escuro);
 }
 
 .pricing-card__period {
